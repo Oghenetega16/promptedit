@@ -1,26 +1,30 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+
+    --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+    --color-ai-cyan: #06b6d4;
+    --color-ai-purple: #a855f7;
+
+    --animate-marquee: marquee 30s linear infinite;
+
+    @keyframes marquee {
+        0% { transform: translateX(0%); }
+    
+        100% { transform: translateX(-33.33%); }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateX(-50%) translateY(var(--tw-translate-y)); }
+
+        50% { transform: translateX(-50%) translateY(calc(var(--tw-translate-y) - 10px)); }
+    }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+    .glass-panel {
+        @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-xl;
+    }
 }
